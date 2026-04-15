@@ -1,3 +1,5 @@
+import { colorLogoSrc } from './helpers.js';
+
 export const meta = {
   id: 'split-layout',
   name: 'Split Layout',
@@ -24,7 +26,7 @@ export const meta = {
 
 export function render(data, format) {
   const isStory = format === 'story';
-  const logoSrc = '/assets/logo-color.png';
+  const logoUrl = colorLogoSrc;
   const checks = data.checks || meta.fields.find(f => f.key === 'checks').default;
 
   const leftBgMap = {
@@ -43,7 +45,7 @@ export function render(data, format) {
 
   return `
     <div class="ad format-${format}" style="display:flex;flex-direction:row;">
-      <div class="logo"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo"><img src="${logoUrl}" alt="Altid Energi"></div>
       <div style="width:42%;background:${leftBg};display:flex;align-items:center;justify-content:center;">
         <div style="font-size:${isStory ? '200px' : '160px'};font-weight:900;color:${leftTextColor};line-height:0.8;">${data.number}</div>
       </div>

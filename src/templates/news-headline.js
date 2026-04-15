@@ -1,4 +1,6 @@
 // Template 7: Nyheds-headline — Avis/breaking news stil der fanger opmærksomhed
+import { colorLogoSrc } from './helpers.js';
+
 export const meta = {
   id: 'news-headline',
   name: 'Nyheds-headline',
@@ -18,7 +20,7 @@ export function render(data, format) {
 
   return `
     <div class="ad format-${format}" style="background:#FFFFFF;">
-      <div class="logo"><img src="/assets/logo-color.png" alt="Altid Energi"></div>
+      <div class="logo"><img src="${colorLogoSrc}" alt="Altid Energi"></div>
 
       <div style="flex:1;display:flex;flex-direction:column;padding:${isStory ? '90px 36px 36px' : '70px 32px 28px'};">
         <!-- Red accent line -->

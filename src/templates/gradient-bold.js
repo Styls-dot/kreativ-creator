@@ -1,4 +1,6 @@
 // Template 8: Gradient Bold — Moderne gradient med kæmpe typografi
+import { whiteLogoSrc } from './helpers.js';
+
 export const meta = {
   id: 'gradient-bold',
   name: 'Gradient Bold',
@@ -26,7 +28,7 @@ export function render(data, format) {
 
   return `
     <div class="ad format-${format}" style="background:${bg};">
-      <div class="logo"><img src="/assets/logo-white.png" alt="Altid Energi"></div>
+      <div class="logo"><img src="${whiteLogoSrc}" alt="Altid Energi"></div>
 
       <!-- Subtle geometric accent -->
       <div style="position:absolute;bottom:-60px;right:-60px;width:${isStory ? '360px' : '280px'};height:${isStory ? '360px' : '280px'};border-radius:50%;border:1px solid rgba(115,208,231,0.08);pointer-events:none;"></div>

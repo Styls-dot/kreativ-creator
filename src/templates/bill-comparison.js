@@ -1,4 +1,6 @@
 // Template 1: Regnings-sammenligning — Before/After split med visuel energimåler
+import { colorLogoSrc } from './helpers.js';
+
 export const meta = {
   id: 'bill-comparison',
   name: 'Regnings-sammenligning',
@@ -20,7 +22,7 @@ export function render(data, format) {
 
   return `
     <div class="ad format-${format}" style="background:#F3F1EC;">
-      <div class="logo"><img src="/assets/logo-color.png" alt="Altid Energi"></div>
+      <div class="logo"><img src="${colorLogoSrc}" alt="Altid Energi"></div>
 
       <div style="flex:1;display:flex;flex-direction:column;padding:${isStory ? '90px 36px 36px' : '70px 36px 28px'};">
         <!-- Before side -->

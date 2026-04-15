@@ -1,4 +1,6 @@
 // Template 10: Social Proof Counter — Nøgletal med ikoner i et grid
+import { logoSrc } from './helpers.js';
+
 export const meta = {
   id: 'social-proof-counter',
   name: 'Nøgletal-grid',
@@ -24,7 +26,7 @@ export const meta = {
 
 export function render(data, format) {
   const isDark = data.bg === 'navy' || data.bg === 'blue';
-  const logoSrc = isDark ? '/assets/logo-white.png' : '/assets/logo-color.png';
+  const logoUrl = logoSrc(isDark);
   const isStory = format === 'story';
   const stats = data.stats || meta.fields.find(f => f.key === 'stats').default;
 
@@ -49,7 +51,7 @@ export function render(data, format) {
 
   return `
     <div class="ad bg-${data.bg} format-${format}">
-      <div class="logo"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo"><img src="${logoUrl}" alt="Altid Energi"></div>
 
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:${isStory ? '100px 32px 40px' : '70px 28px 28px'};">
         <div style="font-size:${isStory ? '26px' : '22px'};font-weight:800;color:${isDark ? '#fff' : '#101D2F'};text-align:center;margin-bottom:${isStory ? '36px' : '24px'};line-height:1.2;">${data.headline}</div>

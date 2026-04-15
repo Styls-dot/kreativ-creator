@@ -1,3 +1,5 @@
+import { logoSrc } from './helpers.js';
+
 export const meta = {
   id: 'scoreboard',
   name: 'Scoreboard',
@@ -42,7 +44,7 @@ function rankLabel(rank) {
 
 export function render(data, format) {
   const isDark = data.bg === 'navy' || data.bg === 'blue';
-  const logoSrc = isDark ? '/assets/logo-white.png' : '/assets/logo-color.png';
+  const logoUrl = logoSrc(isDark);
   const eyebrowColor = isDark ? 'rgba(255,255,255,0.4)' : '#033B8C';
   const textColor = isDark ? '#fff' : '#101D2F';
   const resultColor = isDark ? '#73D0E7' : '#033B8C';
@@ -61,7 +63,7 @@ export function render(data, format) {
 
   return `
     <div class="ad bg-${data.bg} format-${format}">
-      <div class="logo"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo"><img src="${logoUrl}" alt="Altid Energi"></div>
       <div style="flex:1;display:flex;flex-direction:column;padding:28px 36px;">
         <div style="font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:${eyebrowColor};margin-top:52px;margin-bottom:24px;">${data.eyebrow}</div>
         <div style="display:flex;flex-direction:column;flex:1;">

@@ -1,4 +1,6 @@
 // Template 4: Chat-samtale — UGC-stil, ser ud som en rigtig beskedtråd
+import { colorLogoSrc } from './helpers.js';
+
 export const meta = {
   id: 'chat-bubble',
   name: 'Chat-samtale',
@@ -46,7 +48,7 @@ export function render(data, format) {
 
   return `
     <div class="ad format-${format}" style="background:linear-gradient(180deg, #E6EBF3 0%, #F2F5F9 100%);">
-      <div class="logo"><img src="/assets/logo-color.png" alt="Altid Energi"></div>
+      <div class="logo"><img src="${colorLogoSrc}" alt="Altid Energi"></div>
 
       <!-- Chat header -->
       <div style="padding:${isStory ? '80px 28px 16px' : '70px 28px 12px'};border-bottom:1px solid rgba(16,29,47,0.06);">

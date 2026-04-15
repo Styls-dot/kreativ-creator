@@ -1,4 +1,6 @@
 // Template 6: Fakta-kort — Spillekort-stil med ét overraskende faktum
+import { logoSrc } from './helpers.js';
+
 export const meta = {
   id: 'fact-card',
   name: 'Fakta-kort',
@@ -15,7 +17,7 @@ export const meta = {
 export function render(data, format) {
   const isDark = data.bg === 'navy' || data.bg === 'blue';
   const isStory = format === 'story';
-  const logoSrc = isDark ? '/assets/logo-white.png' : '/assets/logo-color.png';
+  const logoUrl = logoSrc(isDark);
   const factBreaks = (data.fact || '').replace(/\n/g, '<br>');
 
   const bgMap = { sage: '#C8D5BE', navy: '#101D2F', offwhite: '#F3F1EC', 'teal-light': '#D3E5E8', white: '#FFFFFF', blue: '#033B8C' };
@@ -27,7 +29,7 @@ export function render(data, format) {
 
   return `
     <div class="ad format-${format}" style="background:${bgColor};">
-      <div class="logo"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo"><img src="${logoUrl}" alt="Altid Energi"></div>
 
       <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:${isStory ? '80px 32px' : '60px 32px'};">
         <div style="

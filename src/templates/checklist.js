@@ -1,4 +1,6 @@
 // Template 9: Interaktiv Tjekliste — Ser ud som en brugervenlig checklist
+import { logoSrc } from './helpers.js';
+
 export const meta = {
   id: 'checklist',
   name: 'Tjekliste',
@@ -26,7 +28,7 @@ export const meta = {
 
 export function render(data, format) {
   const isDark = data.bg === 'navy' || data.bg === 'blue';
-  const logoSrc = isDark ? '/assets/logo-white.png' : '/assets/logo-color.png';
+  const logoUrl = logoSrc(isDark);
   const isStory = format === 'story';
   const items = data.items || meta.fields.find(f => f.key === 'items').default;
 
@@ -56,7 +58,7 @@ export function render(data, format) {
 
   return `
     <div class="ad bg-${data.bg} format-${format}">
-      <div class="logo"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo"><img src="${logoUrl}" alt="Altid Energi"></div>
 
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:${isStory ? '90px 36px 36px' : '70px 36px 28px'};">
         <div style="font-size:${isStory ? '32px' : '26px'};font-weight:800;color:${isDark ? '#fff' : '#101D2F'};margin-bottom:${isStory ? '28px' : '20px'};">${data.headline}</div>

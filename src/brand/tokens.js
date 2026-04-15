@@ -40,9 +40,10 @@ export const fonts = {
   body: "'DM Sans', sans-serif",
 };
 
+const base = import.meta.env.BASE_URL || '/';
 export const logo = {
-  colorSrc: '/assets/logo-color.png',
-  whiteSrc: '/assets/logo-white.png',
+  colorSrc: `${base}assets/logo-color.png`,
+  whiteSrc: `${base}assets/logo-white.png`,
   position: 'top-right',
   inset: 28,
   height: 48,

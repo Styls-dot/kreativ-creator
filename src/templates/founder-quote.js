@@ -1,3 +1,5 @@
+import { logoSrc } from './helpers.js';
+
 export const meta = {
   id: 'founder-quote',
   name: 'Founder Citat',
@@ -16,7 +18,7 @@ export function render(data, format) {
   const textColor = isDark ? '#fff' : '#101D2F';
   const quoteMarkColor = '#73D0E7';
   const nameColor = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(16,29,47,0.5)';
-  const logoSrc = isDark ? '/assets/logo-white.png' : '/assets/logo-color.png';
+  const logoUrl = logoSrc(isDark);
   const isStory = format === 'story';
   const quoteBreaks = (data.quote || '').replace(/\n/g, '<br>');
 
@@ -31,7 +33,7 @@ export function render(data, format) {
   return `
     <div class="ad format-${format}" style="background:${bgColor};position:relative;">
       ${photoSection}
-      <div class="logo" style="z-index:10;"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo" style="z-index:10;"><img src="${logoUrl}" alt="Altid Energi"></div>
       <div style="position:relative;z-index:5;flex:1;display:flex;flex-direction:column;justify-content:center;padding:${isStory ? '100px 48px' : '60px 48px'};max-width:${data.photoUrl ? '60%' : '80%'};">
         <div style="font-size:48px;color:${quoteMarkColor};font-weight:700;line-height:0.8;margin-bottom:12px;">"</div>
         <div style="font-size:${isStory ? '32px' : '26px'};font-weight:700;color:${textColor};line-height:1.25;margin-bottom:20px;">${quoteBreaks}</div>

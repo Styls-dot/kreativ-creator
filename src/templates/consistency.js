@@ -1,3 +1,5 @@
+import { logoSrc } from './helpers.js';
+
 export const meta = {
   id: 'consistency',
   name: 'Konsistens-vinkel',
@@ -18,14 +20,14 @@ export function render(data, format) {
   const smallColor = isDark ? 'rgba(255,255,255,0.5)' : '#7A8A70';
   const subColor = isDark ? 'rgba(255,255,255,0.7)' : '#5F7055';
   const footerColor = isDark ? 'rgba(255,255,255,0.3)' : '#98A68E';
-  const logoSrc = isDark ? '/assets/logo-white.png' : '/assets/logo-color.png';
+  const logoUrl = logoSrc(isDark);
   const isStory = format === 'story';
   const headlineBreaks = (data.headline || '').replace(/\n/g, '<br>');
   const subBreaks = (data.sub || '').replace(/\n/g, '<br>');
 
   return `
     <div class="ad bg-${data.bg} format-${format}">
-      <div class="logo"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo"><img src="${logoUrl}" alt="Altid Energi"></div>
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:${isStory ? '80px 48px' : '60px 48px'};">
         <div style="font-size:16px;font-weight:500;color:${smallColor};margin-bottom:12px;">${data.small}</div>
         <div style="font-size:${isStory ? '56px' : '48px'};font-weight:900;color:${textColor};line-height:1.05;margin-bottom:24px;">${headlineBreaks}</div>

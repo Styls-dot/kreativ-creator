@@ -1,3 +1,5 @@
+import { logoSrc } from './helpers.js';
+
 export const meta = {
   id: 'strikethrough',
   name: 'Overstreget → Payoff',
@@ -26,7 +28,7 @@ export function render(data, format) {
   const textColor = isDark ? '#fff' : '#101D2F';
   const strikeColor = isDark ? 'rgba(255,255,255,0.3)' : 'rgba(16,29,47,0.3)';
   const sourceColor = isDark ? 'rgba(255,255,255,0.35)' : 'rgba(16,29,47,0.35)';
-  const logoSrc = isDark ? '/assets/logo-white.png' : '/assets/logo-color.png';
+  const logoUrl = logoSrc(isDark);
   const isStory = format === 'story';
   const strikes = data.strikes || meta.fields.find(f => f.key === 'strikes').default;
   const payoffBreaks = (data.payoff || '').replace(/\n/g, '<br>');
@@ -37,7 +39,7 @@ export function render(data, format) {
 
   return `
     <div class="ad bg-${data.bg} format-${format}">
-      <div class="logo"><img src="${logoSrc}" alt="Altid Energi"></div>
+      <div class="logo"><img src="${logoUrl}" alt="Altid Energi"></div>
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:${isStory ? '80px 44px' : '60px 44px'};">
         <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;">
           ${strikeItems}

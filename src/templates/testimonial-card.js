@@ -1,4 +1,6 @@
 // Template 3: Kundecitat-kort — Autentisk testimonial med stjerner
+import { colorLogoSrc } from './helpers.js';
+
 export const meta = {
   id: 'testimonial-card',
   name: 'Kundeanmeldelse',
@@ -21,7 +23,7 @@ export function render(data, format) {
 
   return `
     <div class="ad bg-${data.bg} format-${format}">
-      <div class="logo"><img src="/assets/logo-color.png" alt="Altid Energi"></div>
+      <div class="logo"><img src="${colorLogoSrc}" alt="Altid Energi"></div>
 
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:${isStory ? '100px 36px' : '60px 36px'};">
         <!-- Stars -->
